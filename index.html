@@ -1,60 +1,235 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dissertation Graphs — Pac-Man &amp; Highway Edition</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dissertation Figures</title>
+
   <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #0d1117; color: #e6edf3; }
-    header { padding: 2rem; border-bottom: 3px dashed #ffd000; }
-    h1 { margin: 0 0 0.25rem; color: #ffd000; }
-    .road { position: relative; height: 34px; background: #161b22; border-bottom: 2px solid #30363d; overflow: hidden; }
-    .road::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; border-top: 2px dashed #484f58; transform: translateY(-50%); }
-    .pacman { position: absolute; top: 5px; width: 24px; height: 24px; border-radius: 50%; background: #ffd000; clip-path: polygon(100% 50%, 55% 0, 0 0, 0 100%, 55% 100%); animation: drive 9s linear infinite; }
-    @keyframes drive { from { left: -30px; } to { left: 100%; } }
-    main { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
-    .card { background: #161b22; border: 1px solid #30363d; border-radius: 10px; padding: 1rem; }
-    .card h2 { font-size: 0.95rem; margin: 0 0 0.75rem; color: #8b949e; }
-    .card img { width: 100%; height: auto; border-radius: 6px; cursor: zoom-in; background: #0d1117; }
-    dialog { border: 1px solid #30363d; border-radius: 10px; background: #0d1117; color: #e6edf3; max-width: 92vw; padding: 1rem; }
+    /* ---------- 1. Colours, defined once and reused everywhere ---------- */
+    :root {
+      --bg: #252a30;       /* page background: dark steel grey */
+      --panel: #323941;    /* cards */
+      --line: #4a525c;     /* borders */
+      --text: #e8ecf0;     /* main text */
+      --muted: #a3adb8;    /* secondary text */
+      --blue: #3d8bfd;     /* accent colour */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* ---------- 2. Header ---------- */
+    header {
+      padding: 2.5rem 1.5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+    header p  { margin: 0; color: var(--muted); max-width: 60ch; }
+
+    /* Blue and grey warning stripe under the header */
+    .stripe {
+      height: 10px;
+      background: repeating-linear-gradient(
+        -45deg, var(--blue) 0 14px, #6b7480 14px 28px);
+    }
+
+    /* ---------- 3. Conveyor belt with a car and Pac-Man ---------- */
+    .belt {
+      position: relative;
+      height: 64px;
+      background: #1a1e23;
+      border-bottom: 4px solid var(--line);
+      overflow: hidden;
+    }
+    /* the pellets on the belt, sliding to the right */
+    .belt::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--blue) 3px, transparent 3px);
+      background-size: 40px 64px;
+      background-position: 0 40px;
+      animation: slide 2s linear infinite;
+    }
+    .car {
+      position: absolute;
+      top: 8px;
+      width: 80px;
+      height: 40px;
+      left: -100px;
+      animation: drive 12s linear infinite;
+    }
+    /* Pac-Man uses the same movement as the car, but starts 1.5 seconds later,
+       so he always trails behind it */
+    .pacman {
+      position: absolute;
+      top: 14px;
+      width: 36px;
+      height: 36px;
+      left: -100px;
+      animation: drive 12s linear 1.5s infinite;
+    }
+    @keyframes slide { to { background-position: 40px 40px; } }
+    @keyframes drive { to { left: 100%; } }
+
+    /* Switch off the motion for people who prefer less animation */
+    @media (prefers-reduced-motion: reduce) {
+      .belt::before, .car, .pacman { animation: none; }
+      .car { left: 80px; }
+      .pacman { left: 20px; }
+    }
+
+    /* ---------- 4. The stations (the graph cards) ---------- */
+    main { max-width: 1100px; margin: 2rem auto 4rem; padding: 0 1.5rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--blue);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: left;
+      color: inherit;
+      font: inherit;
+      cursor: zoom-in;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+    .station { font-size: 0.75rem; letter-spacing: 0.08em; color: var(--blue); text-transform: uppercase; }
+    .card h2 { margin: 0.25rem 0 0.75rem; font-size: 1.05rem; }
+    .card img { width: 100%; height: auto; border-radius: 4px; background: white; display: block; }
+    .card p { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* ---------- 5. The pop-up that enlarges a graph ---------- */
+    dialog {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      max-width: 92vw;
+      padding: 1rem;
+    }
     dialog::backdrop { background: rgba(0, 0, 0, 0.8); }
-    dialog img { max-width: 100%; max-height: 82vh; display: block; margin: 0 auto 0.75rem; }
-    dialog button { background: #ffd000; color: #0d1117; border: 0; border-radius: 6px; padding: 0.5rem 1rem; font-weight: 600; cursor: pointer; }
+    dialog img { max-width: 100%; max-height: 70vh; display: block; margin: 0 auto 0.75rem; background: white; }
+    dialog h2 { margin: 0 0 0.25rem; }
+    dialog p  { margin: 0 0 1rem; color: var(--muted); max-width: 70ch; }
+    dialog button {
+      background: var(--blue); color: white; border: 0; border-radius: 6px;
+      padding: 0.5rem 1rem; font-weight: 600; cursor: pointer;
+    }
   </style>
 </head>
+
 <body>
   <header>
     <h1>Dissertation Figures</h1>
-    <p>Labour, industrial relations &amp; the automotive industry</p>
+    <p>Labour, industrial relations and the automotive industry. Click on any station to enlarge a figure.</p>
   </header>
-  <div class="road" aria-hidden="true"><div class="pacman"></div></div>
+
+  <div class="stripe"></div>
+
+  <!-- The belt is decoration only, so screen readers can skip it -->
+  <div class="belt" aria-hidden="true">
+    <svg class="car" viewBox="0 0 80 40">
+      <path d="M6 28 L14 14 L28 10 L52 10 L64 18 L74 21 L74 30 L6 30 Z" fill="#3d8bfd" />
+      <path d="M20 14 L28 12 L28 18 L16 18 Z" fill="#d8ebff" />
+      <path d="M32 12 L50 12 L58 18 L32 18 Z" fill="#d8ebff" />
+      <circle cx="22" cy="30" r="6" fill="#111" stroke="#e8ecf0" stroke-width="2" />
+      <circle cx="58" cy="30" r="6" fill="#111" stroke="#e8ecf0" stroke-width="2" />
+    </svg>
+
+    <!-- Pac-Man: the mouth opens and closes by animating the shape of the path -->
+    <svg class="pacman" viewBox="0 0 40 40">
+      <path fill="#ffd000" d="M20 20 L34.7 9.7 A18 18 0 1 0 34.7 30.3 Z">
+        <animate attributeName="d" dur="0.4s" repeatCount="indefinite"
+                 values="M20 20 L34.7 9.7 A18 18 0 1 0 34.7 30.3 Z;
+                         M20 20 L38 19.4 A18 18 0 1 0 38 20.6 Z;
+                         M20 20 L34.7 9.7 A18 18 0 1 0 34.7 30.3 Z" />
+      </path>
+      <circle cx="22" cy="10" r="2.2" fill="#1a1e23" />
+    </svg>
+  </div>
+
   <main>
     <div id="gallery" class="grid"></div>
   </main>
+
   <dialog id="viewer">
-    <img id="viewer-img" alt="" />
+    <img id="viewer-img" alt="">
+    <h2 id="viewer-title"></h2>
+    <p id="viewer-text"></p>
     <button id="viewer-close" type="button">Close</button>
   </dialog>
+
   <script>
-    const missing = new Set([5, 15, 20, 21]);
+    /* ---------- YOUR CONTENT LIVES HERE ----------
+       One line per graph: the file name, a title and a short caption.
+       To add a graph, copy a line and change the three texts.
+       To remove one, delete its line. Keep the commas and quotation marks. */
+    const figures = [
+      { file: "image1.png",  title: "Figure 1",  text: "Write a short description here." },
+      { file: "image2.png",  title: "Figure 2",  text: "Write a short description here." },
+      { file: "image3.png",  title: "Figure 3",  text: "Write a short description here." },
+      { file: "image4.png",  title: "Figure 4",  text: "Write a short description here." },
+      { file: "image6.png",  title: "Figure 6",  text: "Write a short description here." },
+      { file: "image7.png",  title: "Figure 7",  text: "Write a short description here." },
+      { file: "image8.png",  title: "Figure 8",  text: "Write a short description here." },
+      { file: "image9.png",  title: "Figure 9",  text: "Write a short description here." },
+      { file: "image10.png", title: "Figure 10", text: "Write a short description here." },
+      { file: "image11.png", title: "Figure 11", text: "Write a short description here." },
+      { file: "image12.png", title: "Figure 12", text: "Write a short description here." },
+      { file: "image13.png", title: "Figure 13", text: "Write a short description here." },
+      { file: "image14.png", title: "Figure 14", text: "Write a short description here." },
+      { file: "image16.png", title: "Figure 16", text: "Write a short description here." },
+      { file: "image17.png", title: "Figure 17", text: "Write a short description here." },
+      { file: "image18.png", title: "Figure 18", text: "Write a short description here." },
+      { file: "image19.png", title: "Figure 19", text: "Write a short description here." },
+      { file: "image22.png", title: "Figure 22", text: "Write a short description here." }
+    ];
+
+    /* ---------- The code below builds the page from the list above ---------- */
     const gallery = document.getElementById("gallery");
     const viewer = document.getElementById("viewer");
-    const viewerImg = document.getElementById("viewer-img");
 
-    for (let i = 1; i <= 22; i++) {
-      if (missing.has(i)) continue;
-      const file = `image${i}.png`;
-      const card = document.createElement("div");
+    figures.forEach((fig, index) => {
+      const number = String(index + 1).padStart(2, "0");
+
+      const card = document.createElement("button");
       card.className = "card";
-      card.innerHTML = `<h2>Figure ${i} (${file})</h2><img src="${file}" alt="Dissertation figure ${i}" loading="lazy" />`;
-      card.querySelector("img").addEventListener("click", () => {
-        viewerImg.src = file;
-        viewerImg.alt = `Dissertation figure ${i}`;
+      card.type = "button";
+      card.innerHTML = `
+        <div class="station">Station ${number}</div>
+        <h2>${fig.title}</h2>
+        <img src="${fig.file}" alt="${fig.title}" loading="lazy">
+        <p>${fig.text}</p>`;
+
+      card.addEventListener("click", () => {
+        document.getElementById("viewer-img").src = fig.file;
+        document.getElementById("viewer-img").alt = fig.title;
+        document.getElementById("viewer-title").textContent = fig.title;
+        document.getElementById("viewer-text").textContent = fig.text;
         viewer.showModal();
       });
+
       gallery.appendChild(card);
-    }
+    });
 
     document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
     viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
