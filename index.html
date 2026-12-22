@@ -30,7 +30,7 @@
     .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 
     /* ---------- 2. Header ---------- */
-    header { padding: 5rem 0 4.5rem; }
+    header.wrap { padding: 5rem 1.5rem 4.5rem; }
     header h1 {
       margin: 0 0 0.9rem;
       font-size: clamp(1.35rem, 2.4vw, 1.9rem);
@@ -50,6 +50,16 @@
       height: 10px;
       background: repeating-linear-gradient(
         -45deg, var(--blue) 0 14px, #6b7480 14px 28px);
+    }
+
+    .system-strip {
+      padding: 0.65rem 1.5rem;
+      background: #0d1115;
+      border-bottom: 1px solid var(--line);
+      border-left: 5px solid var(--yellow);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
     }
 
     /* ---------- 3. Conveyor belt with a car and Pac-Man ---------- */
@@ -109,19 +119,47 @@
     .fact strong { display: block; font-size: 1.5rem; color: var(--blue); }
     .fact span { color: var(--muted); font-size: 0.9rem; }
 
-    /* ---------- 5. Filters and grouping ---------- */
+    /* ---------- 5. Data control panel ---------- */
     .controls { padding: 1.5rem 0 0.5rem; }
-    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem; }
-    .label { width: 5.5rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .control-panel {
+      padding: 1rem;
+      background: #1a1f24;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--blue);
+      box-shadow: inset 0 0 0 3px #11161b;
+    }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0 0 0.9rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .indicator {
+      width: 8px;
+      height: 8px;
+      background: var(--blue);
+      border-radius: 50%;
+    }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .label {
+      width: 5.75rem;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
     .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .chip {
-      background: transparent;
+      background: #101419;
       color: var(--text);
       border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 0.3rem 0.9rem;
+      border-radius: 2px;
+      padding: 0.45rem 0.75rem;
       font: inherit;
-      font-size: 0.9rem;
+      font-size: 0.75rem;
       cursor: pointer;
     }
     .chip:hover { border-color: var(--blue); }
@@ -132,7 +170,14 @@
 
     .zone { margin-top: 2rem; }
     .zone h2 { font-size: 1.2rem; margin: 0 0 1rem; }
-    .zone h2::before { content: "●"; color: var(--yellow); margin-right: 0.5rem; }
+    .zone h2::before {
+      content: "";
+      display: inline-block;
+      width: 28px;
+      height: 10px;
+      margin-right: 0.65rem;
+      background: repeating-linear-gradient(135deg, var(--yellow) 0 5px, #161b20 5px 10px);
+    }
 
     .grid {
       display: grid;
@@ -141,10 +186,11 @@
     }
 
     .card {
+      position: relative;
       background: var(--panel);
       border: 1px solid var(--line);
       border-top: 5px solid var(--blue);
-      border-radius: 8px;
+      border-radius: 2px;
       padding: 1rem;
       text-align: left;
       color: inherit;
@@ -152,13 +198,23 @@
       cursor: zoom-in;
       transition: transform 0.15s, box-shadow 0.15s;
     }
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 7px;
+      height: 7px;
+      border: 1px solid #72808e;
+      background: #11161b;
+    }
     .card:hover, .card:focus-visible {
       transform: translateY(-4px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
     .station { font-size: 0.75rem; letter-spacing: 0.08em; color: var(--blue); text-transform: uppercase; }
     .card h3 { margin: 0.25rem 0 0.75rem; font-size: 1.05rem; }
-    .card img { width: 100%; height: auto; border-radius: 4px; background: white; display: block; }
+    .card img { width: 100%; height: auto; border-radius: 0; background: white; display: block; }
     .card p { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--muted); }
     .empty { color: var(--muted); margin-top: 2rem; }
 
@@ -214,6 +270,8 @@
     </svg>
   </div>
 
+  <div class="system-strip">Assembly data / line 01</div>
+
   <!-- ===== THE RESEARCH (edit the text between the tags) ===== -->
   <section class="research wrap">
     <h2>The research</h2>
@@ -230,12 +288,16 @@
   </section>
 
   <section class="controls wrap" aria-label="Filters">
-    <div class="row"><span class="label">Country</span><div class="chips" id="country-chips"></div></div>
-    <div class="row">
-      <span class="label">Group by</span>
-      <div class="chips" id="group-chips">
-        <button class="chip" type="button" data-group="country">Country</button>
-        <button class="chip" type="button" data-group="none">None</button>
+    <div class="control-panel">
+      <h2 class="panel-title"><span class="indicator"></span> Data control panel</h2>
+      <div class="row">
+        <span class="label">Filter by</span>
+        <div class="chips" id="filter-chips">
+          <button class="chip" type="button" data-filter="country">Country</button>
+          <button class="chip" type="button" data-filter="employment">Employment</button>
+          <button class="chip" type="button" data-filter="production">Production</button>
+          <button class="chip" type="button" data-filter="plant">Plant</button>
+        </div>
       </div>
     </div>
   </section>
@@ -258,82 +320,63 @@
 
   <script>
     const figures = [
-      { file: "image1.png",  title: "Figure 1",  text: "Write a short description here.", country: "Italy" },
-      { file: "image2.png",  title: "Figure 2",  text: "Write a short description here.", country: "France" },
-      { file: "image3.png",  title: "Figure 3",  text: "Write a short description here.", country: "France" },
-      { file: "image5.png",  title: "Figure 5",  text: "Write a short description here.", country: "Italy" },
-      { file: "image6.png",  title: "Figure 6",  text: "Write a short description here.", country: "France" },
-      { file: "image7.png",  title: "Figure 7",  text: "Write a short description here.", country: "France" },
-      { file: "image8.png",  title: "Figure 8",  text: "Write a short description here.", country: "France" },
-      { file: "image9.png",  title: "Figure 9",  text: "Write a short description here.", country: "France" },
-      { file: "image10.png", title: "Figure 10", text: "Write a short description here.", country: "France" },
-      { file: "image11.png", title: "Figure 11", text: "Write a short description here.", country: "Italy" },
-      { file: "image12.png", title: "Figure 12", text: "Write a short description here.", country: "France" },
-      { file: "image13.png", title: "Figure 13", text: "Write a short description here.", country: "France" },
-      { file: "image14.png", title: "Figure 14", text: "Write a short description here.", country: "France" },
-      { file: "image16.png", title: "Figure 16", text: "Write a short description here.", country: "Italy" },
-      { file: "image17.png", title: "Figure 17", text: "Write a short description here.", country: "Italy" },
-      { file: "image18.png", title: "Figure 18", text: "Write a short description here.", country: "Italy" },
-      { file: "image19.png", title: "Figure 19", text: "Write a short description here.", country: "Italy" },
-      { file: "image22.png", title: "Figure 22", text: "Write a short description here.", country: "Italy" }
+      { file: "image1.png",  title: "Figure 1",  text: "Write a short description here.", country: "Italy",  topic: "Employment", plant: "Cassino" },
+      { file: "image2.png",  title: "Figure 2",  text: "Write a short description here.", country: "France", topic: "Employment", plant: "Sochaux" },
+      { file: "image3.png",  title: "Figure 3",  text: "Write a short description here.", country: "France", topic: "Employment", plant: "Mulhouse" },
+      { file: "image5.png",  title: "Figure 5",  text: "Write a short description here.", country: "Italy",  topic: "Employment", plant: null },
+      { file: "image6.png",  title: "Figure 6",  text: "Write a short description here.", country: "France", topic: "Production", plant: null },
+      { file: "image7.png",  title: "Figure 7",  text: "Write a short description here.", country: "France", topic: "Production", plant: "Mulhouse" },
+      { file: "image8.png",  title: "Figure 8",  text: "Write a short description here.", country: "Italy",  topic: "Production", plant: null },
+      { file: "image9.png",  title: "Figure 9",  text: "Write a short description here.", country: "France", topic: "Employment", plant: "Sochaux" },
+      { file: "image10.png", title: "Figure 10", text: "Write a short description here.", country: "France", topic: "Employment", plant: null },
+      { file: "image11.png", title: "Figure 11", text: "Write a short description here.", country: "Italy",  topic: "Production", plant: null },
+      { file: "image12.png", title: "Figure 12", text: "Write a short description here.", country: "France", topic: "Production", plant: "Sochaux" },
+      { file: "image13.png", title: "Figure 13", text: "Write a short description here.", country: "France", topic: "Production", plant: "Sochaux" },
+      { file: "image14.png", title: "Figure 14", text: "Write a short description here.", country: "Italy",  topic: "Employment", plant: "Atessa" },
+      { file: "image16.png", title: "Figure 16", text: "Write a short description here.", country: "France", topic: "Employment", plant: "Mulhouse" },
+      { file: "image17.png", title: "Figure 17", text: "Write a short description here.", country: "Italy",  topic: "Employment", plant: "Atessa" },
+      { file: "image18.png", title: "Figure 18", text: "Write a short description here.", country: "Italy",  topic: "Production", plant: "Atessa" },
+      { file: "image19.png", title: "Figure 19", text: "Write a short description here.", country: "Italy",  topic: "Employment", plant: null },
+      { file: "image22.png", title: "Figure 22", text: "Write a short description here.", country: "Italy",  topic: "Employment", plant: null }
     ];
 
     /* ---------- The code below builds the page from the list above ---------- */
     const gallery = document.getElementById("gallery");
     const viewer = document.getElementById("viewer");
 
-    const state = { country: "All", group: "country" };
+    const state = { filter: "country" };
     let current = [];
     let position = 0;
 
-    function uniqueValues(key) {
-      return [...new Set(figures.map(f => f[key]))];
-    }
-
-    function makeChips(boxId, key) {
-      const box = document.getElementById(boxId);
-      box.dataset.key = key;
-      ["All", ...uniqueValues(key)].forEach(value => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "chip";
-        b.textContent = value;
-        b.dataset.value = value;
-        b.addEventListener("click", () => {
-          state[key] = value;
-          updateChips();
-          render();
-        });
-        box.appendChild(b);
-      });
-    }
-
-    document.querySelectorAll("#group-chips .chip").forEach(b => {
+    document.querySelectorAll("#filter-chips .chip").forEach(b => {
       b.addEventListener("click", () => {
-        state.group = b.dataset.group;
+        state.filter = b.dataset.filter;
         updateChips();
         render();
       });
     });
 
     function updateChips() {
-      const box = document.getElementById("country-chips");
-      box.querySelectorAll(".chip").forEach(b => {
-        b.classList.toggle("active", b.dataset.value === state.country);
-      });
-      document.querySelectorAll("#group-chips .chip").forEach(b => {
-        b.classList.toggle("active", b.dataset.group === state.group);
+      document.querySelectorAll("#filter-chips .chip").forEach(b => {
+        const active = b.dataset.filter === state.filter;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
       });
     }
 
     function makeCard(fig) {
       const number = String(figures.indexOf(fig) + 1).padStart(2, "0");
+      const detail = state.filter === "country"
+        ? fig.country
+        : state.filter === "plant"
+          ? fig.plant
+          : fig.topic;
       const card = document.createElement("button");
       card.className = "card";
       card.type = "button";
       card.dataset.file = fig.file;
       card.innerHTML = `
-        <div class="station">Station ${number}</div>
+        <div class="station">Station ${number} / ${detail}</div>
         <h3>${fig.title}</h3>
         <img src="${fig.file}" alt="${fig.title}" loading="lazy">
         <p>${fig.text}</p>`;
@@ -344,21 +387,22 @@
     function render() {
       gallery.innerHTML = "";
 
-      const shown = figures.filter(f =>
-        state.country === "All" || f.country === state.country);
-
-      if (shown.length === 0) {
-        gallery.innerHTML = '<p class="empty">No figures match this filter.</p>';
-        current = [];
-        return;
-      }
-
       let groups;
-      if (state.group === "none") {
-        groups = [{ name: null, items: shown }];
+      if (state.filter === "country") {
+        const names = ["France", "Italy"];
+        groups = names.map(name => ({
+          name,
+          items: figures.filter(f => f.country === name)
+        }));
+      } else if (state.filter === "employment" || state.filter === "production") {
+        const topic = state.filter === "employment" ? "Employment" : "Production";
+        groups = [{ name: topic, items: figures.filter(f => f.topic === topic) }];
       } else {
-        const names = [...new Set(shown.map(f => f.country))];
-        groups = names.map(name => ({ name, items: shown.filter(f => f.country === name) }));
+        const names = ["Sochaux", "Mulhouse", "Cassino", "Atessa"];
+        groups = names.map(name => ({
+          name,
+          items: figures.filter(f => f.plant === name)
+        })).filter(group => group.items.length);
       }
 
       current = groups.flatMap(g => g.items);
@@ -389,7 +433,12 @@
       const fig = current[position];
       document.getElementById("viewer-img").src = fig.file;
       document.getElementById("viewer-img").alt = fig.title;
-      document.getElementById("viewer-meta").textContent = fig.country;
+      const meta = state.filter === "country"
+        ? fig.country
+        : state.filter === "plant"
+          ? fig.plant
+          : fig.topic;
+      document.getElementById("viewer-meta").textContent = meta;
       document.getElementById("viewer-title").textContent = fig.title;
       document.getElementById("viewer-text").textContent = fig.text;
     }
@@ -404,7 +453,6 @@
       if (e.key === "ArrowLeft") showFigure(position - 1);
     });
 
-    makeChips("country-chips", "country");
     updateChips();
     render();
   </script>
