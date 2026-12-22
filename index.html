@@ -1,9 +1,17 @@
+Here is the updated `index.html` with:
+
+1. **Figures 5 and 18** moved to `country: "Italy"`.
+2. **Extra vertical padding** in the `<header>` (`3.5rem 0 3rem`).
+3. **Updated `<h1>` text:** `Clelia Li Vigni - Ph.D. dissertation data & graphs`.
+4. **Monospace (coding) font** applied to `body` and the header (`ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace`).
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dissertation Figures</title>
+  <title>Clelia Li Vigni - Ph.D. dissertation data &amp; graphs</title>
 
   <style>
     /* ---------- 1. Colours, defined once and reused everywhere ---------- */
@@ -15,13 +23,14 @@
       --muted: #a3adb8;
       --blue: #3d8bfd;
       --yellow: #ffd000;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, sans-serif;
+      font-family: var(--mono);
       background: var(--bg);
       color: var(--text);
     }
@@ -29,9 +38,9 @@
     .wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 
     /* ---------- 2. Header ---------- */
-    header { padding: 2.5rem 0 2rem; }
-    header h1 { margin: 0 0 0.5rem; font-size: 2rem; }
-    header p  { margin: 0; color: var(--muted); max-width: 60ch; }
+    header { padding: 3.5rem 0 3rem; }
+    header h1 { margin: 0 0 0.75rem; font-size: 1.75rem; font-family: var(--mono); }
+    header p  { margin: 0; color: var(--muted); max-width: 65ch; font-family: var(--mono); }
 
     .stripe {
       height: 10px;
@@ -182,7 +191,7 @@
 
 <body>
   <header class="wrap">
-    <h1>Dissertation Figures</h1>
+    <h1>Clelia Li Vigni - Ph.D. dissertation data &amp; graphs</h1>
     <p>Labour, industrial relations and the automotive industry. Click on any station to enlarge a figure.</p>
   </header>
 
@@ -261,24 +270,24 @@
 
   <script>
     const figures = [
-      { file: "image1.png",  title: "Figure 1",  text: "Write a short description here.", country: "Italy",    type: "Unsorted" },
-      { file: "image2.png",  title: "Figure 2",  text: "Write a short description here.", country: "France",   type: "Unsorted" },
-      { file: "image3.png",  title: "Figure 3",  text: "Write a short description here.", country: "France",   type: "Unsorted" },
-      { file: "image5.png",  title: "Figure 5",  text: "Write a short description here.", country: "Unsorted", type: "Unsorted" },
-      { file: "image6.png",  title: "Figure 6",  text: "Write a short description here.", country: "France",   type: "Unsorted" },
-      { file: "image7.png",  title: "Figure 7",  text: "Write a short description here.", country: "France",   type: "Unsorted" },
-      { file: "image8.png",  title: "Figure 8",  text: "Write a short description here.", country: "France",   type: "Unsorted" },
-      { file: "image9.png",  title: "Figure 9",  text: "Write a short description here.", country: "France",   type: "Unsorted" },
-      { file: "image10.png", title: "Figure 10", text: "Write a short description here.", country: "France",   type: "Unsorted" },
-      { file: "image11.png", title: "Figure 11", text: "Write a short description here.", country: "Italy",    type: "Unsorted" },
-      { file: "image12.png", title: "Figure 12", text: "Write a short description here.", country: "France",   type: "Unsorted" },
-      { file: "image13.png", title: "Figure 13", text: "Write a short description here.", country: "France",   type: "Unsorted" },
-      { file: "image14.png", title: "Figure 14", text: "Write a short description here.", country: "France",   type: "Unsorted" },
-      { file: "image16.png", title: "Figure 16", text: "Write a short description here.", country: "Italy",    type: "Unsorted" },
-      { file: "image17.png", title: "Figure 17", text: "Write a short description here.", country: "Italy",    type: "Unsorted" },
-      { file: "image18.png", title: "Figure 18", text: "Write a short description here.", country: "Unsorted", type: "Unsorted" },
-      { file: "image19.png", title: "Figure 19", text: "Write a short description here.", country: "Italy",    type: "Unsorted" },
-      { file: "image22.png", title: "Figure 22", text: "Write a short description here.", country: "Italy",    type: "Unsorted" }
+      { file: "image1.png",  title: "Figure 1",  text: "Write a short description here.", country: "Italy",  type: "Unsorted" },
+      { file: "image2.png",  title: "Figure 2",  text: "Write a short description here.", country: "France", type: "Unsorted" },
+      { file: "image3.png",  title: "Figure 3",  text: "Write a short description here.", country: "France", type: "Unsorted" },
+      { file: "image5.png",  title: "Figure 5",  text: "Write a short description here.", country: "Italy",  type: "Unsorted" },
+      { file: "image6.png",  title: "Figure 6",  text: "Write a short description here.", country: "France", type: "Unsorted" },
+      { file: "image7.png",  title: "Figure 7",  text: "Write a short description here.", country: "France", type: "Unsorted" },
+      { file: "image8.png",  title: "Figure 8",  text: "Write a short description here.", country: "France", type: "Unsorted" },
+      { file: "image9.png",  title: "Figure 9",  text: "Write a short description here.", country: "France", type: "Unsorted" },
+      { file: "image10.png", title: "Figure 10", text: "Write a short description here.", country: "France", type: "Unsorted" },
+      { file: "image11.png", title: "Figure 11", text: "Write a short description here.", country: "Italy",  type: "Unsorted" },
+      { file: "image12.png", title: "Figure 12", text: "Write a short description here.", country: "France", type: "Unsorted" },
+      { file: "image13.png", title: "Figure 13", text: "Write a short description here.", country: "France", type: "Unsorted" },
+      { file: "image14.png", title: "Figure 14", text: "Write a short description here.", country: "France", type: "Unsorted" },
+      { file: "image16.png", title: "Figure 16", text: "Write a short description here.", country: "Italy",  type: "Unsorted" },
+      { file: "image17.png", title: "Figure 17", text: "Write a short description here.", country: "Italy",  type: "Unsorted" },
+      { file: "image18.png", title: "Figure 18", text: "Write a short description here.", country: "Italy",  type: "Unsorted" },
+      { file: "image19.png", title: "Figure 19", text: "Write a short description here.", country: "Italy",  type: "Unsorted" },
+      { file: "image22.png", title: "Figure 22", text: "Write a short description here.", country: "Italy",  type: "Unsorted" }
     ];
 
     /* ---------- The code below builds the page from the list above ---------- */
@@ -436,3 +445,5 @@
   </script>
 </body>
 </html>
+
+```
