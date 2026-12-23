@@ -172,8 +172,8 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 2rem;
     }
 
     .card {
@@ -208,6 +208,15 @@
     .card img { width: 100%; height: auto; border-radius: 0; background: white; display: block; }
     .card p { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--muted); }
     .empty { color: var(--muted); margin-top: 2rem; }
+
+    footer {
+      padding: 2.5rem 1.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+    }
+    footer p { margin: 0; line-height: 1.6; }
+    footer a { color: var(--blue); }
 
     /* ---------- 7. The pop-up that enlarges a graph ---------- */
     dialog {
@@ -300,6 +309,14 @@
   <main class="wrap">
     <div id="gallery"></div>
   </main>
+
+  <footer>
+    <p>
+      For more information, you can contact me at
+      <a href="mailto:clelia.livigni@sns.it">clelia.livigni@sns.it</a>.
+      If you use the date, please make sure you cite the source :)
+    </p>
+  </footer>
 
   <dialog id="viewer">
     <img id="viewer-img" alt="">
