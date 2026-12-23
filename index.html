@@ -156,7 +156,7 @@
     .chip:hover { border-color: var(--blue); }
     .chip.active { background: var(--blue); border-color: var(--blue); color: white; }
 
-    /* ---------- 6. The stations (the graph cards) ---------- */
+    /* ---------- 6. The graph cards ---------- */
     main { padding-bottom: 4rem; }
 
     .zone { margin-top: 2rem; }
@@ -203,7 +203,7 @@
       transform: translateY(-4px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
-    .station { font-size: 0.75rem; letter-spacing: 0.08em; color: var(--blue); text-transform: uppercase; }
+    .graph-label { font-size: 0.75rem; letter-spacing: 0.08em; color: var(--blue); text-transform: uppercase; }
     .card h3 { margin: 0.25rem 0 0.75rem; font-size: 1.05rem; }
     .card img { width: 100%; height: auto; border-radius: 0; background: white; display: block; }
     .card p { margin: 0.75rem 0 0; font-size: 0.9rem; color: var(--muted); }
@@ -236,7 +236,7 @@
 <body>
   <header class="wrap">
     <h1>Clelia Li Vigni - Ph.D. dissertation data &amp; graphs</h1>
-    <p>Labour, industrial relations and the automotive industry. Click on any station to enlarge a figure.</p>
+    <p>Labour, industrial relations and the automotive industry. Click on any graph to enlarge a figure.</p>
   </header>
 
   <div class="stripe"></div>
@@ -319,24 +319,24 @@
 
   <script>
     const figures = [
-      { file: "image1.png",  title: "Figure 1",  text: "Cassino Workforce, 2014–2025. Source: FIM Annual Reports, own elaboration.", country: "Italy",  topic: "Employment", plant: "Cassino" },
-      { file: "image2.png",  title: "Figure 2",  text: "Sochaux Workforce Composition, 2016–2025. Source: Own elaboration on FO Sochaux CSE sources.", country: "France", topic: "Employment", plant: "Sochaux" },
-      { file: "image3.png",  title: "Figure 3",  text: "Mulhouse Workforce, 2017–2024. Source: CFDT.", country: "France", topic: "Employment", plant: "Mulhouse" },
-      { file: "image5.png",  title: "Figure 5",  text: "Total Workforce in FCA-Stellantis Final Assembly Plants in Italy, 2014–2025. Source: FIM Reports, own elaboration.", country: "Italy",  topic: "Employment", plant: null },
-      { file: "image6.png",  title: "Figure 6",  text: "PSA-Stellantis Production Volume by Final Assembly Plant in France, 2014–2025. Source: own elaboration (PSA Document De Référence; Le Journal des Entreprises; Le Trois; dna.fr; Secafi; Le Journal de l’Automobil; Auto Infos).", country: "France", topic: "Production", plant: null },
-      { file: "image7.png",  title: "Figure 7",  text: "Annual Production at Mulhouse Plant, 2014–2025. Source: own elaboration (PSA Document De Référence; Le Journal des Entreprises; dna.fr; Secafi; Le Journal de l’Automobil; Auto Infos).", country: "France", topic: "Production", plant: "Mulhouse" },
-      { file: "image8.png",  title: "Figure 8",  text: "Total production in FCA-Stellantis Final Assembly Plants in Italy, 2014–2025. Source: FIM Reports, own elaboration.", country: "Italy",  topic: "Production", plant: null },
-      { file: "image9.png",  title: "Figure 9",  text: "Sochaux Workforce, 2016–2025. Source: Own elaboration on FO Sochaux CSE sources.", country: "France", topic: "Employment", plant: "Sochaux" },
-      { file: "image10.png", title: "Figure 10", text: "Workforce by occupational category, PSA-Stellantis final assembly plants in France (2007 vs 2023). Source: CFDT in L’Argus.fr (Schlaefflin, 2024).", country: "France", topic: "Employment", plant: null },
-      { file: "image11.png", title: "Figure 11", text: "Production Trend in FCA-Stellantis Final Assembly Plants in Italy, 2014–2025. Source: FIM Reports, own elaboration.", country: "Italy",  topic: "Production", plant: null },
-      { file: "image12.png", title: "Figure 12", text: "Annual Production at Sochaux Plant, 2014–2025. Source: own elaboration.", country: "France", topic: "Production", plant: "Sochaux" },
-      { file: "image13.png", title: "Figure 13", text: "PSA-Stellantis Total Production Volume in France, 2014–2025. Source: own elaboration (Document de référence PSA; 2019–2024 accord Stellantis Auto SAS portant sur la mise en oeuvre du dispositif d’activité partielle de longue durée rebond, Auto Infos).", country: "France", topic: "Production", plant: "Sochaux" },
-      { file: "image14.png", title: "Figure 14", text: "Permanent and total (permanent + agency) workforce, Atessa Assembly Plant 2016–2024. Source: FIM CISL reports, own elaboration.", country: "Italy",  topic: "Employment", plant: "Atessa" },
-      { file: "image16.png", title: "Figure 16", text: "Mulhouse Workforce Composition, 2017–2024. Source: CFDT CSE Leaflets, own elaboration.", country: "France", topic: "Employment", plant: "Mulhouse" },
+      { file: "image10.png", title: "Figure 1",  text: "Workforce by occupational category, PSA-Stellantis final assembly plants in France (2007 vs 2023). Source: CFDT in L’Argus.fr (Schlaefflin, 2024).", country: "France", topic: "Employment", plant: null },
+      { file: "image6.png",  title: "Figure 2",  text: "PSA-Stellantis Production Volume by Final Assembly Plant in France, 2014–2025. Source: own elaboration (PSA Document De Référence; Le Journal des Entreprises; Le Trois; dna.fr; Secafi; Le Journal de l’Automobil; Auto Infos).", country: "France", topic: "Production", plant: null },
+      { file: "image13.png", title: "Figure 3",  text: "PSA-Stellantis Total Production Volume in France, 2014–2025. Source: own elaboration (Document de référence PSA; 2019–2024 accord Stellantis Auto SAS portant sur la mise en oeuvre du dispositif d’activité partielle de longue durée rebond, Auto Infos).", country: "France", topic: "Production", plant: null },
+      { file: "image2.png",  title: "Figure 4",  text: "Sochaux Workforce Composition, 2016–2025. Source: Own elaboration on FO Sochaux CSE sources.", country: "France", topic: "Employment", plant: "Sochaux" },
+      { file: "image9.png",  title: "Figure 5",  text: "Sochaux Workforce, 2016–2025. Source: Own elaboration on FO Sochaux CSE sources.", country: "France", topic: "Employment", plant: "Sochaux" },
+      { file: "image12.png", title: "Figure 6",  text: "Annual Production at Sochaux Plant, 2014–2025. Source: own elaboration.", country: "France", topic: "Production", plant: "Sochaux" },
+      { file: "image3.png",  title: "Figure 7",  text: "Mulhouse Workforce, 2017–2024. Source: CFDT.", country: "France", topic: "Employment", plant: "Mulhouse" },
+      { file: "image16.png", title: "Figure 8",  text: "Mulhouse Workforce Composition, 2017–2024. Source: CFDT CSE Leaflets, own elaboration.", country: "France", topic: "Employment", plant: "Mulhouse" },
+      { file: "image7.png",  title: "Figure 9",  text: "Annual Production at Mulhouse Plant, 2014–2025. Source: own elaboration (PSA Document De Référence; Le Journal des Entreprises; dna.fr; Secafi; Le Journal de l’Automobil; Auto Infos).", country: "France", topic: "Production", plant: "Mulhouse" },
+      { file: "image5.png",  title: "Figure 10", text: "Total Workforce in FCA-Stellantis Final Assembly Plants in Italy, 2014–2025. Source: FIM Reports, own elaboration.", country: "Italy",  topic: "Employment", plant: null },
+      { file: "image8.png",  title: "Figure 11", text: "Total production in FCA-Stellantis Final Assembly Plants in Italy, 2014–2025. Source: FIM Reports, own elaboration.", country: "Italy",  topic: "Production", plant: null },
+      { file: "image11.png", title: "Figure 12", text: "Production Trend in FCA-Stellantis Final Assembly Plants in Italy, 2014–2025. Source: FIM Reports, own elaboration.", country: "Italy",  topic: "Production", plant: null },
+      { file: "image22.png", title: "Figure 13", text: "Difference in workforce employed in each final assembly plant, 2015 vs 2025. Source: FIM Reports, own elaboration.", country: "Italy",  topic: "Employment", plant: null },
+      { file: "image1.png",  title: "Figure 14", text: "Cassino Workforce, 2014–2025. Source: FIM Annual Reports, own elaboration.", country: "Italy",  topic: "Employment", plant: "Cassino" },
+      { file: "image18.png", title: "Figure 15", text: "Annual Production at Cassino Plant, 2014–2025. Source: FIM Annual Reports, own elaboration.", country: "Italy",  topic: "Production", plant: "Cassino" },
+      { file: "image14.png", title: "Figure 16", text: "Permanent and total (permanent + agency) workforce, Atessa Assembly Plant 2016–2024. Source: FIM CISL reports, own elaboration.", country: "Italy",  topic: "Employment", plant: "Atessa" },
       { file: "image17.png", title: "Figure 17", text: "Atessa Workforce 2014–2025. Source: FIM Reports, own elaboration.", country: "Italy",  topic: "Employment", plant: "Atessa" },
-      { file: "image18.png", title: "Figure 18", text: "Annual Production at Cassino Plant, 2014–2025. Source: FIM Annual Reports, own elaboration.", country: "Italy",  topic: "Production", plant: "Cassino" },
-      { file: "image19.png", title: "Figure 19", text: "Annual Production at Atessa Assembly Plant, 2014–2025. Source: FIM Annual Reports, own elaboration.", country: "Italy",  topic: "Production", plant: "Atessa" },
-      { file: "image22.png", title: "Figure 22", text: "Difference in workforce employed in each final assembly plant, 2015 vs 2025. Source: FIM Reports, own elaboration.", country: "Italy",  topic: "Employment", plant: null }
+      { file: "image19.png", title: "Figure 18", text: "Annual Production at Atessa Assembly Plant, 2014–2025. Source: FIM Annual Reports, own elaboration.", country: "Italy",  topic: "Production", plant: "Atessa" }
     ];
 
     /* ---------- The code below builds the page from the list above ---------- */
@@ -375,7 +375,7 @@
       card.type = "button";
       card.dataset.file = fig.file;
       card.innerHTML = `
-        <div class="station">Station ${number} / ${detail}</div>
+        <div class="graph-label">Graph ${number} / ${detail}</div>
         <h3>${fig.title}</h3>
         <img src="${fig.file}" alt="${fig.title}" loading="lazy">
         <p>${fig.text}</p>`;
